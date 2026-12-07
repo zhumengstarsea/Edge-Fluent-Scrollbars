@@ -13,7 +13,9 @@
   const IDLE_THICKNESS_SCALE = 0.4;
   const SCROLLING_TIMEOUT = 750;
 
-  if (window.__edgeFluentScrollbarsInstalled) {
+  // The overlay uses HTML elements and CSS. Standalone SVG and XML
+  // documents don't provide an HTMLElement from document.createElement().
+  if (document.contentType !== "text/html" || window.__edgeFluentScrollbarsInstalled) {
     return;
   }
   window.__edgeFluentScrollbarsInstalled = true;
